@@ -42,7 +42,7 @@ The site is live at https://dhruvpuri-goswami.github.io/, served by GitHub Pages
 
 - `js/core.js`: renderer, lighting and camera. On slow machines it drops the soft shadows first, then the resolution.
 - `js/site.js`: smooth scroll, menu, text reveals. `js/project.js` runs every scroll journey, on the home page and the project pages. `js/home.js` runs the data hall. `js/projects.js` runs the projects page.
-- `img/badges/`: the three Databricks badges are the official images from my public Databricks credential pages. `claude.svg` is a stand-in drawn for this site, not an Anthropic badge: swap it for the real badge when I have it.
+- `img/badges/`: the official badge images, from my public Databricks credential pages and from Anthropic for Claude Certified Developer – Foundations.
 - `img/work/`: a still and a short loop of each scene, used in the gallery.
 - Reduced motion shows one still frame per chapter. Without WebGL, images replace the scenes.
 

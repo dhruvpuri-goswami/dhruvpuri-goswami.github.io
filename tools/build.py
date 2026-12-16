@@ -64,7 +64,7 @@ def scripts(up, page):
 
 # Certifications: name, issuer, badge image, issued, valid until, credential ID, link to verify (None when there is no public page yet)
 CERTS = [("Data Engineer Professional", "Databricks Certified", "databricks-pro.webp", "10 February 2026", "10 February 2028", "173989646", "https://credentials.databricks.com/3d166690-0cad-4280-8980-432cbd20d326"),
-         ("Claude Certified Developer", "Anthropic, Foundations", "claude.svg", None, None, None, None),
+         ("Claude Certified Developer", "Anthropic, Foundations", "claude.webp", None, None, None, None),
          ("Generative AI Engineer Associate", "Databricks Certified", "databricks-genai.webp", "18 November 2025", "18 November 2027", "166792989", "https://credentials.databricks.com/57239d2d-bc5d-4af0-82a1-03dd6c282ff3"),
          ("Data Engineer Associate", "Databricks Certified", "databricks-dea.webp", "12 May 2025", "12 May 2027", "142927744", "https://credentials.databricks.com/45f14c67-b7dd-4dad-95e7-b50b7821a964")]
 WALLET = ("https://credentials.databricks.com/profile/dhruvpurigoswami253457/wallet", 48)
