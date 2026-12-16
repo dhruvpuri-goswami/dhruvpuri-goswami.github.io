@@ -12,6 +12,15 @@ The 3D code uses JavaScript modules, so open it through a local server, not by d
 
 Then visit http://localhost:8123
 
+## Publish it
+
+The site is live at https://dhruvpuri-goswami.github.io/, served by GitHub Pages from the `main` branch of `dhruvpuri-goswami/dhruvpuri-goswami.github.io`. To update it, rebuild, commit and push; Pages redeploys in about a minute:
+
+    python tools/build.py
+    git add -A
+    git commit -m "Update site"
+    git push
+
 ## Edit it
 
 | To change | Edit |
