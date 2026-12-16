@@ -1,0 +1,40 @@
+# Dhruvpuri Goswami, portfolio
+
+Live: https://dhruvpuri-goswami.github.io/
+
+A static site: a home page that follows one orange cable through seven 3D places, one page each for seven projects with its own 3D world, and a projects page listing everything, sorted by field, beside a small 3D city. No backend and no build step to host it.
+
+## Run it
+
+The 3D code uses JavaScript modules, so open it through a local server, not by double-clicking the file:
+
+    python -m http.server 8123
+
+Then visit http://localhost:8123
+
+## Edit it
+
+| To change | Edit |
+|---|---|
+| Project text | `tools/content.py`, then run `python tools/build.py` |
+| The full project list and its fields | `tools/catalog.py`, then run `python tools/build.py` |
+| Home page text, career, certifications | `tools/build.py`, then run it |
+| Certificate badges | `CERTS` in `tools/build.py` (name, issuer, image, dates, ID, verify link); images in `img/badges/`; tilt and flip in `js/badges.js` |
+| Colours, type, layout | `css/site.css` |
+| A project's 3D scene | `js/worlds/<name>.js` (`keys` holds one camera position per chapter) |
+| The home page journey | `js/worlds/home.js` (scene), `JOURNEY` in `tools/build.py` (text) |
+| The data hall behind the opening and contact | `js/worlds/hall.js` |
+| The city on the projects page | `js/worlds/atlas.js` (one district per field, in the same order as `catalog.py`) |
+| People, trucks, racks, houses and other models | `js/models.js`, built with the small kit in `js/kit.js` |
+
+`index.html`, `projects.html` and `work/*.html` are generated, so edits made there are overwritten by the next build.
+
+## How it is put together
+
+- `js/core.js`: renderer, lighting and camera. On slow machines it drops the soft shadows first, then the resolution.
+- `js/site.js`: smooth scroll, menu, text reveals. `js/project.js` runs every scroll journey, on the home page and the project pages. `js/home.js` runs the data hall. `js/projects.js` runs the projects page.
+- `img/badges/`: the three Databricks badges are the official images from my public Databricks credential pages. `claude.svg` is a stand-in drawn for this site, not an Anthropic badge: swap it for the real badge when I have it.
+- `img/work/`: a still and a short loop of each scene, used in the gallery.
+- Reduced motion shows one still frame per chapter. Without WebGL, images replace the scenes.
+
+Three.js, GSAP, Lenis and Mona Sans are bundled. Licences: `js/vendor/THREE-LICENSE.txt`, `fonts/OFL.txt`.

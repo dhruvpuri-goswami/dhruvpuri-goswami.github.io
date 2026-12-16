@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataSetu: Universal Database Migration Platform | Dhruvpuri Goswami</title>
+<meta name="description" content="A bridge between databases. It reads one system, rebuilds it in another, and proves nothing was lost on the way.">
+<meta name="author" content="Dhruvpuri Goswami">
+<meta name="theme-color" content="#f2f5f6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DataSetu: Universal Database Migration Platform | Dhruvpuri Goswami">
+<meta property="og:description" content="A bridge between databases. It reads one system, rebuilds it in another, and proves nothing was lost on the way.">
+<meta property="og:image" content="https://dhruvpuri-goswami.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="modulepreload" href="../js/vendor/three.min.js">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="modulepreload" href="../js/worlds/datasetu.js">
+</head>
+<body class="project">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav" data-tone="light">
+  <a class="nav-name" href="../index.html">Dhruvpuri Goswami</a>
+  <nav aria-label="Main" class="nav-links"><a href="../projects.html">Projects</a><a href="../index.html#career">Career</a><a href="../index.html#credentials">Credentials</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="btn btn-s" href="../Dhruvpuri-Goswami-Resume.pdf" download>Résumé</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu"><button class="menu-x" type="button" aria-label="Close menu"><span></span><span></span></button><nav aria-label="Mobile"><a href="../projects.html">Projects</a><a href="../index.html#career">Career</a><a href="../index.html#credentials">Credentials</a><a href="../index.html#contact">Contact</a></nav><a class="btn" href="../Dhruvpuri-Goswami-Resume.pdf" download>Download résumé</a></dialog>
+
+<main id="main">
+<section class="ride" data-tone="light" data-world="datasetu" style="--bg:#f2f5f6" aria-label="DataSetu walkthrough">
+  <div class="stage"><img class="poster" src="../img/work/datasetu.webp" alt=""><canvas aria-hidden="true"></canvas></div>
+  <nav class="rail" aria-label="Steps"><a href="#c0" aria-current=true><span>Start</span></a><a href="#c1"><span>First, it reads what is there</span></a><a href="#c2"><span>Then it builds the crossing</span></a><a href="#c3"><span>Rows cross, and change on the way</span></a><a href="#c4"><span>Both sides are checked</span></a><a href="#c5"><span>One click, end to end</span></a></nav>
+  <article class="chapter first" id="c0"><div class="chapter-in"><p class="field">Data platforms</p><h1 class="kin">DataSetu</h1><p class="lead">A bridge between databases. It reads one system, rebuilds it in another, and proves nothing was lost on the way.</p><ul class="chips" aria-label="Main tools"><li>Python</li><li>PySpark</li><li>Databricks</li><li>ANTLR</li><li>Celery</li></ul></div></article><article class="chapter" id="c1"><div class="chapter-in"><h2 class="kin">First, it reads what is there</h2><p>ANTLR parsers work through the source database, infer its schema and generate the DDL for the target. Column types are mapped from one system to the other automatically.</p></div></article><article class="chapter" id="c2"><div class="chapter-in"><h2 class="kin">Then it builds the crossing</h2><p>Connectors are reusable, so a new source can be added in under two days. Databricks notebooks and Celery workers run the jobs.</p></div></article><article class="chapter" id="c3"><div class="chapter-in"><h2 class="kin">Rows cross, and change on the way</h2><p>Columns can be renamed, cast or derived in transit. Data is staged in ADLS, and you see a preview before anything is committed.</p></div></article><article class="chapter" id="c4"><div class="chapter-in"><h2 class="kin">Both sides are checked</h2><p>Row counts and checksums are compared between source and target, and every discrepancy is logged.</p></div></article><article class="chapter" id="c5"><div class="chapter-in"><h2 class="kin">One click, end to end</h2><p>Full, incremental and date-range loads all run from the same place, with automated retries when something fails.</p></div></article>
+</section>
+<div class="detail" data-tone="light" data-solid>
+  <section class="brief"><h2 class="kin">Universal Database Migration Platform</h2><div><p class="big">Moving a company from one database to another usually takes years of hand-written scripts, and nobody is quite sure the copy is complete. DataSetu turns that into a configured, repeatable run.</p></div></section>
+  <section class="flow" aria-label="How the data moves"><h2>How it moves</h2><ol><li><span>Connect source</span></li><li><span>Infer schema</span></li><li><span>Map types</span></li><li><span>Transform</span></li><li><span>Stage and preview</span></li><li><span>Load</span></li><li><span>Reconcile</span></li></ol></section>
+  <section class="built"><h2 class="kin">What I built</h2><ul><li class="rise"><h3>Schema inference</h3><p>ANTLR-based parsers read source definitions and generate DDL for the target system.</p></li><li class="rise"><h3>Automated type mapping</h3><p>Data types are translated between Snowflake, SQL Server, PostgreSQL, Databricks and Cassandra.</p></li><li class="rise"><h3>Transformation pipeline</h3><p>Rename, cast and derived-column steps, staged in ADLS with a preview before commit.</p></li><li class="rise"><h3>Orchestration</h3><p>Databricks notebooks and Celery, with preview and production modes.</p></li><li class="rise"><h3>Reconciliation</h3><p>Row counts, checksums and discrepancy logs for every table that moves.</p></li><li class="rise"><h3>Audit trail</h3><p>Centralised logging, audit and lineage across the whole migration.</p></li></ul></section>
+  
+  <section class="results"><h2 class="kin">What it achieved</h2><ul><li class="rise"><strong>70–80%</strong><span>less effort on migrations that used to take years</span></li><li class="rise"><strong>100+</strong><span>tables migrated, holding millions of rows</span></li><li class="rise"><strong>Under 2 days</strong><span>to add a connector for a new source</span></li></ul></section>
+  <section class="stack"><h2>Built with</h2><ul><li>Python</li><li>PySpark</li><li>Databricks</li><li>ANTLR</li><li>Celery</li><li>Snowflake</li><li>SQL Server</li><li>PostgreSQL</li><li>Cassandra</li><li>ADLS</li></ul></section>
+</div>
+<a class="next" href="lineagelens.html" data-tone="light" style="--bg:#e9eef2"><img src="../img/work/lineagelens.webp" alt="" loading="lazy" width="1280" height="800"><span class="next-in"><span>Next project</span><strong>LineageLens</strong><span class="next-s">Shows which Power BI reports break before you change a column.<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
+</main>
+<footer class="foot"><a href="../projects.html">All 44 projects</a><a href="mailto:dhruvpuri.j.goswami@gmail.com">dhruvpuri.j.goswami@gmail.com</a><a href="https://www.linkedin.com/in/dhruvpuri-goswami/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/dhruvpuri-goswami" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="../js/vendor/gsap.min.js" defer></script>
+<script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../js/vendor/lenis.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+<script type="module" src="../js/project.js"></script>
+</body>
+</html>

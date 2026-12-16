@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer 360: E-commerce and sales insights | Dhruvpuri Goswami</title>
+<meta name="description" content="An order here, a contact record there. Put them together and a customer appears.">
+<meta name="author" content="Dhruvpuri Goswami">
+<meta name="theme-color" content="#f3f5f1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Customer 360: E-commerce and sales insights | Dhruvpuri Goswami">
+<meta property="og:description" content="An order here, a contact record there. Put them together and a customer appears.">
+<meta property="og:image" content="https://dhruvpuri-goswami.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="modulepreload" href="../js/vendor/three.min.js">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="modulepreload" href="../js/worlds/customer360.js">
+</head>
+<body class="project">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav" data-tone="light">
+  <a class="nav-name" href="../index.html">Dhruvpuri Goswami</a>
+  <nav aria-label="Main" class="nav-links"><a href="../projects.html">Projects</a><a href="../index.html#career">Career</a><a href="../index.html#credentials">Credentials</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="btn btn-s" href="../Dhruvpuri-Goswami-Resume.pdf" download>Résumé</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu"><button class="menu-x" type="button" aria-label="Close menu"><span></span><span></span></button><nav aria-label="Mobile"><a href="../projects.html">Projects</a><a href="../index.html#career">Career</a><a href="../index.html#credentials">Credentials</a><a href="../index.html#contact">Contact</a></nav><a class="btn" href="../Dhruvpuri-Goswami-Resume.pdf" download>Download résumé</a></dialog>
+
+<main id="main">
+<section class="ride" data-tone="light" data-world="customer360" style="--bg:#f3f5f1" aria-label="Customer 360 walkthrough">
+  <div class="stage"><img class="poster" src="../img/work/customer-360.webp" alt=""><canvas aria-hidden="true"></canvas></div>
+  <nav class="rail" aria-label="Steps"><a href="#c0" aria-current=true><span>Start</span></a><a href="#c1"><span>Orders and contacts come down the line</span></a><a href="#c2"><span>The pieces become a person</span></a><a href="#c3"><span>Patterns appear</span></a><a href="#c4"><span>The business can see it</span></a></nav>
+  <article class="chapter first" id="c0"><div class="chapter-in"><p class="field">E-commerce</p><h1 class="kin">Customer 360</h1><p class="lead">An order here, a contact record there. Put them together and a customer appears.</p><ul class="chips" aria-label="Main tools"><li>Azure Data Factory</li><li>ADLS Gen2</li><li>PySpark</li><li>Spark SQL</li><li>Snowflake</li></ul></div></article><article class="chapter" id="c1"><div class="chapter-in"><h2 class="kin">Orders and contacts come down the line</h2><p>Azure Data Factory brings in CRM and transactional data. Watermarks and change data capture mean each run picks up only what is new.</p></div></article><article class="chapter" id="c2"><div class="chapter-in"><h2 class="kin">The pieces become a person</h2><p>PySpark and Spark SQL join every source into one Customer 360 model, built on medallion layers.</p></div></article><article class="chapter" id="c3"><div class="chapter-in"><h2 class="kin">Patterns appear</h2><p>Customers fall into segments, and the ones likely to leave stand out.</p></div></article><article class="chapter" id="c4"><div class="chapter-in"><h2 class="kin">The business can see it</h2><p>Snowflake serves the model and Power BI shows sales, segments and revenue.</p></div></article>
+</section>
+<div class="detail" data-tone="light" data-solid>
+  <section class="brief"><h2 class="kin">E-commerce and sales insights</h2><div><p class="big">Order history lives in one system and customer contacts in another, so nobody sees the whole person. This project joins them into a single model that sales and marketing can query.</p></div></section>
+  <section class="flow" aria-label="How the data moves"><h2>How it moves</h2><ol><li><span>CRM and orders</span></li><li><span>Data Factory</span></li><li><span>ADLS Gen2</span></li><li><span>PySpark</span></li><li><span>Customer 360</span></li><li><span>Snowflake</span></li><li><span>Power BI</span></li></ol></section>
+  <section class="built"><h2 class="kin">What I built</h2><ul><li class="rise"><h3>Incremental ingestion</h3><p>ADF pipelines with watermarking and CDC, landing in ADLS Gen2.</p></li><li class="rise"><h3>Customer 360 model</h3><p>One record per customer, built in PySpark and Spark SQL.</p></li><li class="rise"><h3>Segmentation and churn</h3><p>Groups of similar customers, and the ones at risk of leaving.</p></li><li class="rise"><h3>Revenue analysis</h3><p>Sales and revenue by segment and over time.</p></li><li class="rise"><h3>Dashboards</h3><p>Power BI reports on top of Snowflake.</p></li><li class="rise"><h3>Quality and audit</h3><p>Checks and audit records on every load.</p></li></ul></section>
+  
+  <section class="results"><h2 class="kin">What the model answers</h2><ul><li class="rise"><strong>Segments</strong><span>to market to</span></li><li class="rise"><strong>Churn</strong><span>to act on early</span></li><li class="rise"><strong>Revenue</strong><span>to plan with</span></li></ul></section>
+  <section class="stack"><h2>Built with</h2><ul><li>Azure Data Factory</li><li>ADLS Gen2</li><li>PySpark</li><li>Spark SQL</li><li>Snowflake</li><li>Power BI</li></ul></section>
+</div>
+<a class="next" href="e-ration.html" data-tone="light" style="--bg:#f7f3ea"><img src="../img/work/e-ration.webp" alt="" loading="lazy" width="1280" height="800"><span class="next-in"><span>Next project</span><strong>E-Ration</strong><span class="next-s">Takes ration distribution off paper, from stock request to receipt.<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
+</main>
+<footer class="foot"><a href="../projects.html">All 44 projects</a><a href="mailto:dhruvpuri.j.goswami@gmail.com">dhruvpuri.j.goswami@gmail.com</a><a href="https://www.linkedin.com/in/dhruvpuri-goswami/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/dhruvpuri-goswami" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="../js/vendor/gsap.min.js" defer></script>
+<script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../js/vendor/lenis.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+<script type="module" src="../js/project.js"></script>
+</body>
+</html>
