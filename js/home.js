@@ -10,7 +10,7 @@ if (!still) {
   gsap.to('.hero-in', { y: -90, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: '12% top', end: '70% top', scrub: true } });
   // The statement darkens word by word, at reading pace
   const say = $('.say'), words = say.textContent.trim().split(/\s+/); say.setAttribute('aria-label', say.textContent.trim()); say.setAttribute('role', 'text'); say.innerHTML = words.map(w => `<span aria-hidden="true">${w}</span>`).join(' ');
-  const parts = [...say.children]; ScrollTrigger.create({ trigger: say, start: 'top 82%', end: 'bottom 48%', scrub: true, onUpdate: s => parts.forEach((p, i) => p.style.setProperty('--o', (.16 + .84 * clamp(s.progress * (parts.length + 5) - i, 0, 5) / 5).toFixed(2))) });
+  const parts = [...say.children]; ScrollTrigger.create({ trigger: say, start: 'top 85%', end: 'bottom 66%', scrub: true, onUpdate: s => parts.forEach((p, i) => p.style.setProperty('--o', (.16 + .84 * clamp(s.progress * (parts.length + 5) - i, 0, 5) / 5).toFixed(2))) });
   // The cable runs down the career as you read it
   const steps = $('.steps'), items = $$('.step'); steps.style.setProperty('--run', 0);
   ScrollTrigger.create({ trigger: steps, start: 'top 62%', end: 'bottom 62%', scrub: true, onUpdate: s => { steps.style.setProperty('--run', s.progress.toFixed(4)); const y = steps.offsetHeight * s.progress; items.forEach(i => i.classList.toggle('on', i.offsetTop <= y + 2)); } });

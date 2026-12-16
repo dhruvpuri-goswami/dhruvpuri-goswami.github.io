@@ -174,7 +174,7 @@ def catalogue():
   <div class="stage"><img class="poster" src="img/atlas.webp" alt=""><canvas aria-hidden="true"></canvas></div>
   <nav class="atlas-rail" aria-label="Fields">{marks}</nav>
   <div class="atlas-in">
-    <section class="atlas-top first" aria-label="All projects"><h1 class="kin">{TOTAL} projects, {len(CATALOG)} fields</h1><p class="lead">Each field has its own corner of this small city. Pick one, or scroll and walk through them all.</p><ul class="jump">{jump}</ul></section>
+    <section class="atlas-top first" aria-label="All projects"><h1 class="kin">{TOTAL} projects, {len(CATALOG)} fields</h1><p class="lead">Different industries, one way of working: understand the problem where it happens, then build what fixes it. Each field has its own corner of this small city. Pick one, or scroll through them all.</p><ul class="jump">{jump}</ul></section>
     {"".join(secs)}
   </div>
 </div>
@@ -185,8 +185,8 @@ def catalogue():
 
 
 def index():
-    desc = "Dhruvpuri Goswami is a data engineer at Kenexai who builds migration platforms, streaming pipelines and GenAI systems. Databricks Certified Data Engineer Professional."
-    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Dhruvpuri Goswami", "jobTitle": "Data Engineer", "worksFor": {"@type": "Organization", "name": "Kenexai"}, "email": "mailto:" + MAIL, "sameAs": [LI, GH, LC],
+    desc = "Dhruvpuri Goswami, forward-deployed data and AI engineer at Kenexai. Works inside client problems across industries and ships migration platforms, streaming pipelines and GenAI systems. Databricks Certified Data Engineer Professional."
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Dhruvpuri Goswami", "jobTitle": "Data Engineer", "description": "Forward-deployed data and AI engineer", "worksFor": {"@type": "Organization", "name": "Kenexai"}, "email": "mailto:" + MAIL, "sameAs": [LI, GH, LC],
           "alumniOf": ["L. D. College of Engineering", "Dr. S. & S. S. Ghandhy College of Engineering"], "knowsAbout": ["Data engineering", "Databricks", "Snowflake", "PySpark", "Apache Kafka", "Generative AI"], "award": [a for a, _ in AWARDS[:4]]}
     ch = []
     for k, (_, h, t, fact, link) in enumerate(JOURNEY):
@@ -211,7 +211,7 @@ def index():
     certs = "".join(card(k, c) for k, c in enumerate(CERTS))
     tools = "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in TOOLS)
     awards = "".join(f'<li><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b in AWARDS)
-    html = head("Dhruvpuri Goswami | Data Engineer", desc, "", "#06090a", f'<link rel="modulepreload" href="js/worlds/hall.js">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+    html = head("Dhruvpuri Goswami | Forward-deployed Data & AI Engineer", desc, "", "#06090a", f'<link rel="modulepreload" href="js/worlds/hall.js">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
     html += f'''<body class="home">
 {nav("", "home").replace('data-tone="light"', 'data-tone="dark"')}
 <div class="hall"><canvas aria-hidden="true"></canvas></div>
@@ -219,13 +219,13 @@ def index():
 <section class="hero dark" id="top" data-tone="dark">
   <div class="hero-in">
     <h1 aria-label="Dhruvpuri Goswami"><span class="ln" aria-hidden="true"><span>Dhruvpuri</span></span><span class="ln" aria-hidden="true"><span>Goswami</span></span></h1>
-    <p class="lead">Data engineer. I build the systems that carry a company’s data from where it starts to where decisions get made.</p>
+    <p class="lead">Forward-deployed data &amp; AI engineer. I work inside a client’s problem, in any industry, and ship the data platforms and AI tools that solve it.</p>
     <div class="cta"><a class="btn" href="#work">See my work{ARROW}</a><a class="btn btn-line" href="{CV}" download>Download résumé</a></div>
   </div>
   <ul class="trust"><li>Data Engineer at Kenexai</li><li>Databricks Certified Professional</li><li>Claude Certified Developer</li><li>Employee of the Quarter</li></ul>
 </section>
 <section class="intro sheet" data-tone="light" data-solid aria-label="What I do">
-  <p class="say">I move databases, run streaming pipelines and build AI on top of them, so the number on the screen is one that people can trust.</p>
+  <p class="say">Hiring platforms, consumer health, retail, public services. I sit with the people who own the problem, find where the data breaks, and ship the fix: migrations, streaming pipelines and AI on top.</p>
   <ul class="facts"><li class="rise"><strong>70–80%</strong><span>less effort on database migrations with the platform I built</span></li><li class="rise"><strong>40%</strong><span>less processing time after integrating source systems</span></li><li class="rise"><strong>4</strong><span>certifications from Databricks and Anthropic</span></li><li class="rise"><strong>30+</strong><span>client projects delivered as an independent developer</span></li></ul>
 </section>
 <section class="ride" data-tone="light" data-world="home" data-later style="--bg:#f5f6f4" aria-label="Follow the cable: how data travels through my work">
