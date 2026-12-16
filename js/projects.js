@@ -1,4 +1,4 @@
-/* The projects page: the list scrolls as normal, and the camera visits the district of the field being read. */
+/* The projects page: the list scrolls as normal, and the camera turns to the sector of the field being read. */
 import { createStage, clamp } from './core.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

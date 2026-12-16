@@ -31,9 +31,9 @@ The site is live at https://dhruvpuri-goswami.github.io/, served by GitHub Pages
 | Certificate badges | `CERTS` in `tools/build.py` (name, issuer, image, dates, ID, verify link); images in `img/badges/`; tilt and flip in `js/badges.js` |
 | Colours, type, layout | `css/site.css` |
 | A project's 3D scene | `js/worlds/<name>.js`: its parts, the links between them, and per chapter what to look at and what lights up |
-| The home page journey | `js/worlds/home.js` (scene), `JOURNEY` in `tools/build.py` (text) |
+| The home page journey | `js/worlds/home.js` (one record followed through seven stages), `JOURNEY` in `tools/build.py` (text) |
 | The data hall behind the opening and contact | `js/worlds/hall.js` |
-| The projects page scene | `js/worlds/atlas.js` (one small system per field, in the same order as `catalog.py`) |
+| The projects page scene | `js/worlds/atlas.js`: a dial with one sector per field; tiles are read from the list on the page |
 | The parts in every scene (databases, Kafka topics, jobs, tables, screens) | `js/arch.js`; each scene in `js/worlds/` lists its parts, links and chapters |
 | The demos | `js/demos/reconcile.js`, `js/demos/ddl.js`; page text in `DEMOS` in `tools/build.py` |
 

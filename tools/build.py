@@ -213,7 +213,7 @@ def catalogue():
   <div class="stage"><img class="poster" src="img/atlas.webp" alt=""><canvas aria-hidden="true"></canvas></div>
   <nav class="atlas-rail" aria-label="Fields">{marks}</nav>
   <div class="atlas-in">
-    <section class="atlas-top first" aria-label="All projects"><h1 class="kin">{TOTAL} projects, {len(CATALOG)} fields</h1><p class="lead">Different industries, one way of working: understand the problem where it happens, then build what fixes it. Each field has its own corner of this small city. Pick one, or scroll through them all.</p><ul class="jump">{jump}</ul></section>
+    <section class="atlas-top first" aria-label="All projects"><h1 class="kin">{TOTAL} projects, {len(CATALOG)} fields</h1><p class="lead">Different industries, one way of working: understand the problem where it happens, then build what fixes it. Each field has its own sector of the dial. Pick one, or scroll through them all.</p><ul class="jump">{jump}</ul></section>
     {"".join(secs)}
   </div>
 </div>
