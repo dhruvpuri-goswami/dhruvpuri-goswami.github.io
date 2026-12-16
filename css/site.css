@@ -181,3 +181,8 @@ html:not(.js) .stage canvas { display: none; } html:not(.js) .poster { display: 
 .demo-code { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.2rem; border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .pair, .demos ul { grid-template-columns: 1fr; } .checks { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .checks { grid-template-columns: 1fr; } .row > div { min-width: 0; flex: 1 1 100%; } .row .btn { flex: 1 1 auto; } }
+
+/* Dark walkthroughs */
+.ride.dark { color: #fff; } .ride.dark .chapter p { color: #b7c3cf; } .ride.dark .chapter .lead { color: #fff; } .ride.dark .field { color: var(--hot) !important; }
+.ride.dark .chips li { background: rgb(255 255 255 / .07); box-shadow: 0 0 0 1px rgb(255 255 255 / .16); color: #fff; } .ride.dark .rail a { color: #fff; } .ride.dark .rail a::before { background: rgb(255 255 255 / .22); }
+.next.dark .next-in { color: #fff; } .next.dark .next-in > span:first-child { color: #ff8a5c; } .next.dark .next-s { color: #c3ccd6; }

@@ -122,7 +122,7 @@ def project(i, p):
     html += f'''<body class="project">
 {nav(up)}
 <main id="main">
-<section class="ride" data-tone="light" data-world="{world}" style="--bg:{p["bg"]}" aria-label="{e(p["name"])} walkthrough">
+<section class="ride{" dark" if p.get("tone") == "dark" else ""}" data-tone="{p.get("tone", "light")}" data-world="{world}" style="--bg:{p["bg"]}" aria-label="{e(p["name"])} walkthrough">
   <div class="stage"><img class="poster" src="{up}img/work/{p["slug"]}.webp" alt=""><canvas aria-hidden="true"></canvas></div>
   {rail([h if k else "Start" for k, (h, _) in enumerate(p["chapters"])])}
   {"".join(ch)}
@@ -135,7 +135,7 @@ def project(i, p):
   <section class="results"><h2 class="kin">{e(p.get("results_title", "What it achieved"))}</h2><ul>{res}</ul></section>
   {stack}
 </div>
-<a class="next" href="{n["slug"]}.html" data-tone="light" style="--bg:{n["bg"]}"><img src="{up}img/work/{n["slug"]}.webp" alt="" loading="lazy" width="1280" height="800"><span class="next-in"><span>Next project</span><strong>{e(n["name"])}</strong><span class="next-s">{e(n["short"])}{ARROW}</span></span></a>
+<a class="next{" dark" if n.get("tone") == "dark" else ""}" href="{n["slug"]}.html" data-tone="{n.get("tone", "light")}" style="--bg:{n["bg"]}"><img src="{up}img/work/{n["slug"]}.webp" alt="" loading="lazy" width="1280" height="800"><span class="next-in"><span>Next project</span><strong>{e(n["name"])}</strong><span class="next-s">{e(n["short"])}{ARROW}</span></span></a>
 </main>
 '''
     return html + footer(up) + scripts(up, "project")

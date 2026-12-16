@@ -84,7 +84,9 @@ export async function createStage(canvas, look) {
   };
   /* Only draw what this part of the journey can see. */
   stage.during = (a, b, ...objs) => { const g = new T.Group(); g.add(...objs); scene.add(g); stage.sets.push({ g, a, b }); return g; };
-  stage.render = () => composer.render();
+  /* Anything faded right out is hidden before drawing, so it leaves no trace in the shading passes */
+  const fades = []; scene.traverse(o => o.userData.fade && fades.push(o)); let counted = scene.children.length;
+  stage.render = () => { if (scene.children.length !== counted) { counted = scene.children.length; fades.length = 0; scene.traverse(o => o.userData.fade && fades.push(o)); } for (const o of fades) o.visible = o.material.opacity > .01 && o.userData.on !== false; composer.render(); };
 
   /* Trade effects, then pixels, for smoothness on slower machines. */
   let acc = 0, n = 0, prev = 0;

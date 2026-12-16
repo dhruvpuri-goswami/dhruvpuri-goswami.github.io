@@ -1,7 +1,7 @@
 """All project copy lives here. Edit, then run: python tools/build.py"""
 
 PROJECTS = [
- dict(slug="lineagelens", name="LineageLens", full="Impact analysis for dbt, Snowflake and Power BI", field="Developer tools", tone="light", bg="#e9eef2", accent="#f2480c", still=3, loop=2.95,
+ dict(slug="lineagelens", name="LineageLens", full="Impact analysis for dbt, Snowflake and Power BI", field="Developer tools", tone="dark", bg="#0a1018", accent="#f2480c", still=3, loop=2.95,
   line="Rename one column and see every report that breaks, before anyone else does.",
   short="Shows which Power BI reports break before you change a column.",
   stack=["Python", "TypeScript", "sqlglot", "FastAPI", "Docker", "dbt", "Snowflake", "Power BI"],
@@ -24,7 +24,7 @@ PROJECTS = [
   links=[("View the code on GitHub", "https://github.com/dhruvpuri-goswami/LineageLens")],
   shots=[("ll-impact", "The Impact Explorer, showing a lineage map from one Snowflake column through measures to report pages."), ("ll-dashboard", "The LineageLens dashboard, summarising the loaded project."), ("ll-simulator", "The Change Simulator, listing the effect of a proposed change.")]),
 
- dict(slug="employment-insights", world="employment", name="Employment Insights", full="Data Warehouse Modernization", field="Jobs and recruitment", tone="light", bg="#f6f3ee", accent="#f2480c", still=3, loop=3,
+ dict(slug="employment-insights", world="employment", name="Employment Insights", full="Data Warehouse Modernization", field="Jobs and recruitment", tone="light", bg="#efe8dc", accent="#f2480c", still=3, loop=3,
   line="Reviews, ratings and employer data, moved out of on-premise Hive and into Snowflake while new reviews kept arriving.",
   short="Moves reviews and employer data from on-premise Hive to Snowflake.",
   stack=["Snowflake", "Apache Airflow", "Kafka", "Flink", "SQL Server CDC", "Azure Data Factory", "ADLS Gen2", "Delta Lake", "AWS S3", "Hive"],
@@ -45,7 +45,7 @@ PROJECTS = [
   flow=["SQL Server CDC", "Kafka", "Flink", "Bronze", "Silver", "Gold", "Snowflake"],
   results=[("40%", "shorter runtime after the Hive logic was translated"), ("Near real time", "updates through CDC, Kafka and Flink"), ("3 layers", "of refinement, from raw to ready")], links=[]),
 
- dict(slug="customer-support-ai", world="support", name="Customer Support AI", full="RAG call intelligence", field="Customer service", tone="light", bg="#f1f5f6", accent="#f2480c", still=1, loop=1,
+ dict(slug="customer-support-ai", world="support", name="Customer Support AI", full="RAG call intelligence", field="Customer service", tone="dark", bg="#0b0816", accent="#f2480c", still=1, loop=1,
   line="Every support call holds an answer. This system listens, remembers and finds it again.",
   short="Turns support calls into searchable answers, summaries and scores.",
   stack=["Azure Databricks", "PySpark", "Azure OpenAI", "Embeddings", "Delta Lake", "ADLS", "Azure Cosmos DB"],
@@ -65,7 +65,7 @@ PROJECTS = [
   flow=["Recording", "Transcript", "Embedding", "Vector store", "Retrieval", "LLM", "Cosmos DB"],
   results=[("Summary", "of what was said on each call"), ("Quality score", "for how the call was handled"), ("Sentiment", "for how the customer felt")], results_title="What each call gives back", links=[]),
 
- dict(slug="campaign-monitoring", world="campaign", name="Campaign Monitoring", full="Real-time marketing analytics", field="Marketing", tone="light", bg="#f6f4f0", accent="#f2480c", still=0, loop=.2,
+ dict(slug="campaign-monitoring", world="campaign", name="Campaign Monitoring", full="Real-time marketing analytics", field="Marketing", tone="light", bg="#f3efe7", accent="#f2480c", still=0, loop=.2,
   line="A campaign makes noise in every direction. This pipeline catches it while it is still loud.",
   short="Streams marketing events into live KPIs and catches anomalies.",
   stack=["PySpark", "Kafka", "Databricks Structured Streaming", "Auto Loader", "Delta Lake", "Airflow", "Snowflake", "Python"],
@@ -105,7 +105,7 @@ PROJECTS = [
   flow=["CRM and orders", "Data Factory", "ADLS Gen2", "PySpark", "Customer 360", "Snowflake", "Power BI"],
   results=[("Segments", "to market to"), ("Churn", "to act on early"), ("Revenue", "to plan with")], results_title="What the model answers", links=[]),
 
- dict(slug="e-ration", world="eration", name="E-Ration", full="Digital ration distribution", field="Public services", tone="light", bg="#f7f3ea", accent="#f2480c", still=0, loop=.1,
+ dict(slug="e-ration", world="eration", name="E-Ration", full="Digital ration distribution", field="Public services", tone="light", bg="#f4ecdd", accent="#f2480c", still=0, loop=.1,
   line="Subsidised grain should reach the family it was meant for. This system keeps track of every sack.",
   short="Takes ration distribution off paper, from stock request to receipt.",
   stack=["PHP", "MySQL", "JavaScript", "QR codes", "OTP"],
