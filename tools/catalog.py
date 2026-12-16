@@ -12,7 +12,9 @@ def code(repo, text="Code"):
 
 CATALOG = [
  dict(id="data-engineering", short="Data", name="Data engineering", line="Platforms, warehouses and pipelines. This is my main work.", items=[
-  "datasetu", "employment-insights", "campaign-monitoring", "customer-360", "lineagelens",
+  "employment-insights", "campaign-monitoring", "customer-360", "lineagelens",
+  ("Data Reconciler", "Compares a source and a target table: schema, row counts, missing keys and changed values, with a JSON run summary.", "JavaScript", "2026", "Working demo, runs in the browser", [("Try it", "demos/reconcile.html"), ("Code", GH + "dhruvpuri-goswami.github.io/blob/main/js/demos/reconcile.js")]),
+  ("DDL Translator", "Rewrites Hive and SQL Server CREATE TABLE statements for Snowflake, with a note for every change.", "JavaScript", "2026", "Working demo, runs in the browser", [("Try it", "demos/ddl.html"), ("Code", GH + "dhruvpuri-goswami.github.io/blob/main/js/demos/ddl.js")]),
   ("Retail Data Project", "A retail lakehouse from raw files to answers: nine dimensions, two fact tables and twelve business questions, from churn to brand loyalty.", "Databricks, PySpark, SQL", "2025", "", [code("Retail-Data-Project")])]),
  dict(id="ai", short="AI", name="AI and machine learning", line="Retrieval, prediction and computer vision.", items=[
   "customer-support-ai",

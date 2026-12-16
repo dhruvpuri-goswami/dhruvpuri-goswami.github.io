@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Reconciler: a working demo | Dhruvpuri Goswami</title>
+<meta name="description" content="Compare a source and a target table the way a migration is signed off: schema, row counts, missing keys and changed values, then a JSON run summary.">
+<meta name="author" content="Dhruvpuri Goswami">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Data Reconciler: a working demo | Dhruvpuri Goswami">
+<meta property="og:description" content="Compare a source and a target table the way a migration is signed off: schema, row counts, missing keys and changed values, then a JSON run summary.">
+<meta property="og:image" content="https://dhruvpuri-goswami.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="modulepreload" href="../js/vendor/three.min.js">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="demo">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav" data-tone="light">
+  <a class="nav-name" href="../index.html">Dhruvpuri Goswami</a>
+  <nav aria-label="Main" class="nav-links"><a href="../projects.html">Projects</a><a href="../index.html#career">Career</a><a href="../index.html#credentials">Credentials</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="btn btn-s" href="../Dhruvpuri-Goswami-Resume.pdf" download>Résumé</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu"><button class="menu-x" type="button" aria-label="Close menu"><span></span><span></span></button><nav aria-label="Mobile"><a href="../projects.html">Projects</a><a href="../index.html#career">Career</a><a href="../index.html#credentials">Credentials</a><a href="../index.html#contact">Contact</a></nav><a class="btn" href="../Dhruvpuri-Goswami-Resume.pdf" download>Download résumé</a></dialog>
+
+<main id="main" class="demo-main" data-tone="light">
+  <p class="field">Working demo</p><h1 class="kin">Data Reconciler</h1><p class="lead">Paste two CSV extracts, or open files, and pick the key. It checks what I check before a migration is signed off. Everything runs in this page; nothing is uploaded.</p>
+  <form id="form" class="demo-form">
+  <div class="pair">
+    <div><label for="src">Source table (CSV)</label><textarea id="src" rows="10" spellcheck="false"></textarea><label class="file">Open a file<input type="file" id="src-file" accept=".csv,text/csv"></label></div>
+    <div><label for="tgt">Target table (CSV)</label><textarea id="tgt" rows="10" spellcheck="false"></textarea><label class="file">Open a file<input type="file" id="tgt-file" accept=".csv,text/csv"></label></div>
+  </div>
+  <div class="row"><div><label for="key">Key column</label><select id="key"></select></div><div><label for="tol">Number tolerance</label><input id="tol" type="number" value="0" min="0" step="0.01" inputmode="decimal"></div><button class="btn" type="submit">Compare</button><button class="btn btn-line" type="button" id="reset">Use the sample</button></div>
+</form>
+<section id="result" class="demo-out" aria-live="polite" aria-label="Result"></section>
+  <p class="demo-code"><a class="go" href="https://github.com/dhruvpuri-goswami/dhruvpuri-goswami.github.io/blob/main/js/demos/reconcile.js" target="_blank" rel="noopener">Read the code on GitHub<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="go" href="../projects.html#data-engineering">More data engineering work<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+</main>
+<footer class="foot"><a href="../projects.html">All 45 projects</a><a href="mailto:dhruvpuri.j.goswami@gmail.com">dhruvpuri.j.goswami@gmail.com</a><a href="https://www.linkedin.com/in/dhruvpuri-goswami/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/dhruvpuri-goswami" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="../js/vendor/gsap.min.js" defer></script>
+<script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../js/vendor/lenis.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+<script type="module" src="../js/demos/reconcile.js"></script>
+</body>
+</html>

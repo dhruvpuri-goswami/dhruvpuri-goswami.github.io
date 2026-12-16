@@ -80,13 +80,13 @@ AWARDS = [("Employee of the Quarter", "Kenexai"), ("2nd place, VidyutAI Hackatho
 
 # The home journey. Each stop: rail label, heading, text, (figure, caption), (link text, page)
 JOURNEY = [
-    ("Collect", "It starts at a counter", "Someone buys something, and a record is born. I connect the places where data begins: Salesforce, CRM systems, Kafka streams and operational databases.", None, ("See Customer 360", "customer-360")),
+    ("Collect", "It starts in the source systems", "A sale, a click, a support call: each becomes a record. I connect the places where data begins: CRM systems, Kafka streams and operational databases.", None, ("See Customer 360", "customer-360")),
     ("Connect", "Every source joins one line", "Batch loads and change data capture bring those sources into a single platform, through Azure Data Factory, Kafka and Airflow.", ("40%", "less processing time after integrating the sources"), ("See Employment Insights", "employment-insights")),
-    ("Migrate", "Old systems move across", "DataSetu, the migration platform I built at Kenexai, reads the old database, rebuilds it on the new one and proves that nothing was lost.", ("70–80%", "less effort on migrations that used to take years"), ("See DataSetu", "datasetu")),
+    ("Migrate", "Old systems move across", "At Kenexai I built a migration platform that reads the old database, rebuilds it on the new one and proves that nothing was lost.", ("70–80%", "less effort on migrations that used to take years"), None),
     ("Refine", "Raw becomes trusted", "Bronze holds the data as it arrived. Silver is cleaned and joined. Gold is what the business reads. I build these layers on Databricks, Delta Lake and Snowflake.", ("3×", "Databricks certified, including Data Engineer Professional"), None),
     ("Check", "Nothing passes unchecked", "Row counts, checksums and freshness checks run on every load. A bad record is pushed aside and logged before anyone sees it.", None, ("See Campaign Monitoring", "campaign-monitoring")),
     ("Find", "AI finds the right passage", "Embeddings place text by meaning. Retrieval fetches the closest passages, and a language model writes the answer from them.", ("Claude", "Certified Developer, Foundations"), ("See Customer Support AI", "customer-support-ai")),
-    ("Decide", "And someone decides", "The cable ends at a person looking at a number. Everything before this point exists so they can believe it.", None, (f"See all {TOTAL} projects", "projects.html")),
+    ("Decide", "And someone decides", "It all ends at a person looking at a number. Every step before exists so they can trust it.", None, (f"See all {TOTAL} projects", "projects.html")),
 ]
 
 
@@ -130,7 +130,7 @@ def project(i, p):
 <div class="detail" data-tone="light" data-solid>
   <section class="brief"><h2 class="kin">{e(p["full"])}</h2><div><p class="big">{e(p["problem"])}</p>{links}</div></section>
   <section class="flow" aria-label="How the data moves"><h2>How it moves</h2><ol>{flow}</ol></section>
-  <section class="built"><h2 class="kin">What I built</h2><ul>{built}</ul></section>
+  <section class="built"><h2 class="kin">What I shipped</h2><ul>{built}</ul></section>
   {shots}
   <section class="results"><h2 class="kin">{e(p.get("results_title", "What it achieved"))}</h2><ul>{res}</ul></section>
   {stack}
@@ -139,6 +139,45 @@ def project(i, p):
 </main>
 '''
     return html + footer(up) + scripts(up, "project")
+
+
+DEMOS = [
+    dict(slug="reconcile", name="Data Reconciler", line="Compare a source and a target table the way a migration is signed off: schema, row counts, missing keys and changed values, then a JSON run summary.",
+         lead="Paste two CSV extracts, or open files, and pick the key. It checks what I check before a migration is signed off. Everything runs in this page; nothing is uploaded.",
+         body="""<form id="form" class="demo-form">
+  <div class="pair">
+    <div><label for="src">Source table (CSV)</label><textarea id="src" rows="10" spellcheck="false"></textarea><label class="file">Open a file<input type="file" id="src-file" accept=".csv,text/csv"></label></div>
+    <div><label for="tgt">Target table (CSV)</label><textarea id="tgt" rows="10" spellcheck="false"></textarea><label class="file">Open a file<input type="file" id="tgt-file" accept=".csv,text/csv"></label></div>
+  </div>
+  <div class="row"><div><label for="key">Key column</label><select id="key"></select></div><div><label for="tol">Number tolerance</label><input id="tol" type="number" value="0" min="0" step="0.01" inputmode="decimal"></div><button class="btn" type="submit">Compare</button><button class="btn btn-line" type="button" id="reset">Use the sample</button></div>
+</form>
+<section id="result" class="demo-out" aria-live="polite" aria-label="Result"></section>"""),
+    dict(slug="ddl", name="DDL Translator", line="Turns Hive or SQL Server CREATE TABLE statements into Snowflake DDL, with a note for every type, key and clause that changes.",
+         lead="Paste Hive or SQL Server table definitions. You get Snowflake DDL and a note for every change that needs a decision. Everything runs in this page; nothing is uploaded.",
+         body="""<form id="form" class="demo-form">
+  <div class="row"><span class="vh" id="samples">Samples</span><button class="btn btn-line btn-s" type="button" data-sample="hive" aria-describedby="samples">Hive sample</button><button class="btn btn-line btn-s" type="button" data-sample="sqlserver" aria-describedby="samples">SQL Server sample</button></div>
+  <div class="pair">
+    <div><label for="in">Source DDL</label><textarea id="in" rows="18" spellcheck="false"></textarea></div>
+    <div><p class="label" id="out-l">Snowflake DDL</p><pre id="out" class="json" tabindex="0" aria-labelledby="out-l"></pre></div>
+  </div>
+  <div class="row"><div><label for="dialect">Source dialect</label><select id="dialect"><option value="auto">Detect</option><option value="hive">Hive</option><option value="sqlserver">SQL Server</option></select></div><button class="btn" type="submit">Translate</button><button class="btn btn-line" type="button" id="copy">Copy Snowflake DDL</button></div>
+</form>
+<section class="demo-out" aria-live="polite" aria-label="Notes"><p class="found" id="found"></p><ul class="notes" id="notes"></ul></section>""")]
+REPO = "https://github.com/dhruvpuri-goswami/dhruvpuri-goswami.github.io/blob/main/js/demos/"
+
+
+def demo(d):
+    up = "../"
+    html = head(f'{d["name"]}: a working demo | Dhruvpuri Goswami', d["line"], up, "#ffffff")
+    html += f"""<body class="demo">
+{nav(up)}
+<main id="main" class="demo-main" data-tone="light">
+  <p class="field">Working demo</p><h1 class="kin">{e(d["name"])}</h1><p class="lead">{e(d["lead"])}</p>
+  {d["body"]}
+  <p class="demo-code"><a class="go" href="{REPO}{d["slug"]}.js" target="_blank" rel="noopener">Read the code on GitHub{ARROW}</a><a class="go" href="{up}projects.html#data-engineering">More data engineering work{ARROW}</a></p>
+</main>
+"""
+    return html + footer(up) + scripts(up, "demos/" + d["slug"])
 
 
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
@@ -160,7 +199,7 @@ def catalogue():
             name, line, tools, year, who, links = named(x)
             page = f"work/{x}.html" if isinstance(x, str) else None
             title = f'<a href="{page}">{e(name)}</a>' if page else e(name)
-            acts = f'<a class="go" href="{page}">See how it works<span class="vh">: {e(name)}</span>{ARROW}</a>' if page else "".join(f'<a class="go" href="{u}" target="_blank" rel="noopener">{e(t)}<span class="vh">: {e(name)}</span></a>' for t, u in links)
+            acts = f'<a class="go" href="{page}">See how it works<span class="vh">: {e(name)}</span>{ARROW}</a>' if page else "".join(f'<a class="go" href="{u}"' + (' target="_blank" rel="noopener"' if u.startswith("http") else "") + f'>{e(t)}<span class="vh">: {e(name)}</span></a>' for t, u in links)
             side = " · ".join(v for v in (year, who) if v)
             rows.append(f'<li class="proj rise"><div class="proj-h"><h3>{title}</h3>' + (f"<span>{e(side)}</span>" if side else "") + f'</div><p>{e(line)}</p><p class="proj-t"><span class="vh">Built with </span>{e(tools)}</p>' + (f'<div class="proj-a">{acts}</div>' if acts else "") + "</li>")
         secs.append(f'<section class="field-sec" id="{c["id"]}" aria-labelledby="h-{c["id"]}"><div class="field-h"><h2 class="kin" id="h-{c["id"]}">{e(c["name"])}</h2><p>{e(c["line"])}</p></div><ul>{"".join(rows)}</ul></section>')
@@ -228,19 +267,20 @@ def index():
   <p class="say">Hiring platforms, consumer health, retail, public services. I sit with the people who own the problem, find where the data breaks, and ship the fix: migrations, streaming pipelines and AI on top.</p>
   <ul class="facts"><li class="rise"><strong>70–80%</strong><span>less effort on database migrations with the platform I built</span></li><li class="rise"><strong>40%</strong><span>less processing time after integrating source systems</span></li><li class="rise"><strong>4</strong><span>certifications from Databricks and Anthropic</span></li><li class="rise"><strong>30+</strong><span>client projects delivered as an independent developer</span></li></ul>
 </section>
-<section class="ride" data-tone="light" data-world="home" data-later style="--bg:#f5f6f4" aria-label="Follow the cable: how data travels through my work">
+<section class="ride" data-tone="light" data-world="home" data-later style="--bg:#f5f6f4" aria-label="How data travels through my work">
   <div class="stage"><img class="poster" src="img/journey.webp" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div>
   {rail([j[0] for j in JOURNEY], " all")}
   {"".join(ch)}
 </section>
-<section class="work sheet" id="work" data-tone="light" data-solid><div class="top"><h2 class="kin">Seven projects, up close</h2><p>Each one opens into its own 3D walkthrough, set in the industry it was built for.</p></div><ul class="cards">{cards}</ul>
+<section class="work sheet" id="work" data-tone="light" data-solid><div class="top"><h2 class="kin">Six projects, up close</h2><p>Each one opens into its own 3D walkthrough, set in the industry it was built for.</p></div><ul class="cards">{cards}</ul>
   <div class="fields"><div class="top"><h2 class="kin">All {TOTAL}, by field</h2><p>Data is my main work. The rest is everything else I have built, from Android apps to a multiplayer game.</p></div><ul>{fields}</ul><a class="btn" href="projects.html">See every project{ARROW}</a></div></section>
+<section class="demos sheet" data-tone="light" data-solid aria-labelledby="demos-h"><div class="top"><h2 class="kin" id="demos-h">Try it yourself</h2><p>Two small tools from migration work, built to run in your browser. Paste your own data; nothing is uploaded.</p></div><ul>{"".join(f'<li class="rise"><a href="demos/{d["slug"]}.html"><strong>{e(d["name"])}</strong><span>{e(d["line"])}</span><b>Open the demo{ARROW}</b></a></li>' for d in DEMOS)}</ul></section>
 <section class="career sheet" id="career" data-tone="light" data-solid><h2 class="kin">How I got here</h2><ol class="steps">{steps}</ol></section>
 <section class="cred sheet" id="credentials" data-tone="light" data-solid>
   <div><h2 class="kin" style="margin-bottom:clamp(2rem,4vw,3.5rem)">Certified and recognised</h2><ul class="ccs">{certs}</ul><p class="wallet">{WALLET[1]} credentials on Databricks Academy in all, including knowledge badges, partner training and accreditations. <a class="go" href="{WALLET[0]}" target="_blank" rel="noopener">See them all{ARROW}</a></p></div>
   <div class="cred-2"><div><h3 class="sub">Awards</h3><ul class="awards">{awards}</ul></div><div><h3 class="sub">Tools I work with</h3><dl class="tools">{tools}</dl></div></div>
 </section>
-<section class="contact dark" id="contact" data-tone="dark"><div class="contact-in"><h2 class="kin">Have data that needs moving?</h2><p class="lead">Tell me where it is and where it has to go.</p><a class="mail" href="mailto:{MAIL}">{MAIL}</a><div class="cta"><button class="btn" type="button" data-copy="{MAIL}">Copy email</button><a class="btn btn-line" href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-line" href="{GH}" target="_blank" rel="noopener">GitHub</a><a class="btn btn-line" href="{LC}" target="_blank" rel="noopener">LeetCode</a><a class="btn btn-line" href="{CV}" download>Résumé</a></div></div></section>
+<section class="contact dark" id="contact" data-tone="dark"><div class="contact-in"><h2 class="kin">Have a data problem on the ground?</h2><p class="lead">Tell me what is breaking and who depends on it. I work inside the problem until the fix ships.</p><a class="mail" href="mailto:{MAIL}">{MAIL}</a><div class="cta"><button class="btn" type="button" data-copy="{MAIL}">Copy email</button><a class="btn btn-line" href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-line" href="{GH}" target="_blank" rel="noopener">GitHub</a><a class="btn btn-line" href="{LC}" target="_blank" rel="noopener">LeetCode</a><a class="btn btn-line" href="{CV}" download>Résumé</a></div></div></section>
 </main>
 '''
     return html + '<script type="module" src="js/project.js"></script>\n<script type="module" src="js/badges.js"></script>\n' + scripts("", "home")
@@ -252,4 +292,7 @@ if __name__ == "__main__":
     (ROOT / "projects.html").write_text(catalogue(), encoding="utf-8", newline="\n")
     for i, p in enumerate(PROJECTS):
         (ROOT / "work" / f'{p["slug"]}.html').write_text(project(i, p), encoding="utf-8", newline="\n")
-    print("built", len(PROJECTS) + 2, "pages")
+    (ROOT / "demos").mkdir(exist_ok=True)
+    for d in DEMOS:
+        (ROOT / "demos" / f'{d["slug"]}.html').write_text(demo(d), encoding="utf-8", newline="\n")
+    print("built", len(PROJECTS) + 2 + len(DEMOS), "pages")

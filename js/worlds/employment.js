@@ -1,42 +1,27 @@
-/* Employment Insights: the records office moves to a new tower while people keep arriving for work. */
-import * as P from '../models.js';
-import { slab, cone, page } from '../sets.js';
-import { T, lerp, sseg, seg, clamp, random } from '../core.js';
-const { M, mat, person } = P;
-
-export const look = {
-  bg: '#f6f3ee', fog: [95, 220], shadowSize: 32, sun: '#ffe8c9', sunAt: [-22, 26, 20], keys: [
-    { p: [-12, 17, 54], l: [4, 5, -2], s: .21, v: .2, m: 2.0 }, { p: [-27, 5, 29], l: [-19.5, 4.9, -2], s: .22, m: 1.7, lift: 2 }, { p: [-19, 15, 31], l: [-9.5, 5.4, -1], s: .2, m: 1.8, lift: 2 },
-    { p: [14, 4.4, 24], l: [22, 3.6, 0], s: .22, m: 1.8, lift: 6 }, { p: [45, 5.6, 24], l: [51, 2.9, 0], s: .22, m: 1.8, lift: 10 }, { p: [4, 13, 44], l: [21, 8, 0], s: .2, m: 2 }]
-};
-export function build(stage) {
-  const { scene } = stage, m = new M(), R = random(17);
-  m.box(mat.concrete, 94, .1, 21, 18, -.1, -2, { r: 0 }).box(mat.asphalt, 94, .05, 7.4, 18, -.04, 8, { r: 0 }).box(mat.concrete, 94, .16, 2.4, 18, -.1, 13, { r: 0 }); for (let i = 0; i < 23; i++) m.box(mat.white, 1.9, .006, .12, -27 + i * 4, .012, 8, { r: 0 });
-  // The old records office, roof off for the move
-  m.add(P.brickBlock(15, 3, 10, 'RECORDS', true), -20, 0, -5); const cab = new M(); cab.box(mat.teal, .5, 1.35, .62, 0, 0, 0, { r: .02 }); for (let i = 0; i < 4; i++) cab.box(mat.teal, .45, .3, .02, 0, .05 + i * .32, .315, { r: .006 }).box(mat.steel, .16, .025, .03, 0, .2 + i * .32, .335).box(mat.white, .16, .07, .01, 0, .25 + i * .32, .33, { r: 0 });
-  for (let r = 0; r < 3; r++) for (let i = 0; i < 20; i++) if ((i + r) % 7) m.add(cab, -26 + i * .62, 7.7, -8.4 + r * 2.4); m.add(person('hold', { top: 'shirt', legs: 'khaki', skin: 'skinB' }), -18.4, 7.7, -2, 40);
-  for (const [x, z, r] of [[-25.8, 2.6, 10], [-25.1, 2.9, -14], [-14.6, 3, 5], [-13.9, 2.5, 12]]) m.add(cab, x, 0, z, r); for (const [x, z, y] of [[-24, 2.9, 0], [-23.5, 2.6, 0], [-23.8, 2.8, .32], [-13.2, 3.4, 0]]) m.add(P.parcel(.46, .32, .36, 'FILES'), x, y, z, x * 30);
-  m.add(person('hold', { top: 'maroon', legs: 'slate', skin: 'skinC' }), -17.4, 0, 3.2, 60).add(P.parcel(.4, .28, .32, 'FILES'), -17.06, 1.06, 3.4, 60).add(person('tablet', { top: 'mustard', legs: 'navy', woman: true, skin: 'skinB' }), -15.9, 0, 3.3, -110).add(person('talk', { vest: true, hat: 'white', legs: 'navy', skin: 'skinA' }), -22, 0, 3.4, 60);
-  // The crane, with outriggers
-  const c0 = new M(); c0.box(mat.yellow, 6.2, .7, 2.3, 0, .72, 0, { r: .07 }).box(mat.yellow, 1.5, 1.5, 2.1, 2.6, 1.3, 0, { r: .09 }).box(mat.window, .9, .8, 2.14, 2.85, 1.86, 0); for (const x of [-2.3, -1.1, 2.1]) for (const z of [-1.05, 1.05]) P.wheel(c0, x, .48, z); for (const x of [-2.8, 1.1]) for (const z of [-2.3, 2.3]) c0.box(mat.yellow, .26, .2, 1.6, x, .62, z * .75).cyl(mat.steel, .08, .7, x, 0, z).cyl(mat.dark, .28, .06, x, 0, z); m.add(c0, -6.8, 0, -1.6);
-  // New tower, forecourt, neighbours
-  m.add(P.tower(15, 8, 11), 24, 0, -6.2).add(P.tower(9, 5, 8, '#e6dfd2', '#86969a'), 9, 0, -9).add(P.tower(9, 6, 8, '#dfe4e2', '#6f8b84'), 40, 0, -9).card(P.sign('Employment Insights', { w: 1024, h: 128, fg: '#16201f', px: 84 }), 7.2, .9, 24, 3.95, .95).box(mat.white, 7.6, .9, .1, 24, 3.5, .88); for (let i = 0; i < 4; i++) m.add(P.tree(1 + i * .06, i + 1), [3, 13.2, 33.6, 41.5][i], 0, 2.4).add(P.lamp(), [-9, 7, 15.6, 37][i], 0, 3.7);
-  for (const [x, z, o, r, p] of [[19.4, 2.2, { top: 'blue', legs: 'khaki' }, 80, 'talk'], [20.3, 2.3, { top: 'sari', woman: true, skin: 'skinC' }, -90, 'stand'], [29.4, 1.9, { top: 'shirt', legs: 'navy', skin: 'skinA' }, 20, 'tablet']]) m.add(person(p, o), x, 0, z, r);
-  // Dispatch yard: every job waits its turn
-  m.box(mat.white, 6.4, 3.7, .22, 50.6, 2.5, -2.6, { r: .04 }).box(mat.iron, .18, 2.6, .18, 48.4, 0, -2.6).box(mat.iron, .18, 2.6, .18, 52.8, 0, -2.6).add(person('tablet', { vest: true, hat: 'white', legs: 'navy', skin: 'skinB' }), 47.2, 0, 2.2, 40).add(person('reach', { top: 'blue', legs: 'slate', skin: 'skinC' }), 53.4, 0, -1, 205); for (let i = 0; i < 3; i++) m.box(mat.yellow, .12, .006, 3.2, 46 + i * 5.4, 0, 2.2, { r: 0 }); cone(m, 45.2, 3.4); cone(m, 57.6, 3.4); scene.add(m.mesh());
-  const board = P.paint(1024, 576, g => g), bm = new T.Mesh(new T.PlaneGeometry(6.1, 3.42), P.lit(board, .95)); bm.position.set(50.6, 4.35, -2.47); scene.add(bm); let last = '';
-  const jobs = ['Load from SQL Server', 'Bronze', 'Silver', 'Gold', 'Publish to Snowflake'], drawBoard = k => { const key = k.join(); if (key === last) return; last = key; board.redraw((g, w, h) => { g.fillStyle = '#0d1517'; g.fillRect(0, 0, w, h); P.text(g, 'Airflow run order', 46, 66, 46, '#e8eceb'); jobs.forEach((j, i) => { const y = 156 + i * 84, s = k[i]; g.fillStyle = '#18262a'; g.beginPath(); g.roundRect(40, y - 34, w - 80, 68, 12); g.fill(); g.fillStyle = ['#51625f', '#f2b61c', '#ff5a1f', '#2fd18a'][s]; g.beginPath(); g.arc(82, y, 14, 0, 7); g.fill(); P.text(g, j, 122, y, 36, '#dfe7e5', 550); P.text(g, ['Waiting', 'Running', 'Retrying', 'Done'][s], w - 64, y, 32, ['#7d908c', '#f2b61c', '#ff7a45', '#2fd18a'][s], 600, 'right'); }); }); };
-  const boom = new T.Group(), arm = new M(); arm.cyl(mat.dark, .7, .3, 0, 1.4, 0, { seg: 28 }).box(mat.yellow, 2.2, 1, 1.7, -.4, 1.7, 0, { r: .08 }); for (const z of [-.28, .28]) { arm.rod(mat.yellow, [.3, 2.3, z], [-11, 15, z * .4], .09).rod(mat.yellow, [.3, 2.9, z], [-11, 15.3, z * .4], .07); } for (let i = 0; i < 16; i++) { const a = i / 16, b = (i + 1) / 16; arm.rod(mat.yellow, [.3 - 11.3 * a, 2.3 + 12.7 * a, -.28 + a * .17], [.3 - 11.3 * b, 2.9 + 12.4 * b, .28 - b * .17], .035, 5); } boom.add(arm.mesh()); boom.position.set(-7.4, 0, -1.6); scene.add(boom);
-  const crate = new T.Group(), cm = new M(); cm.box(mat.wood, 2.2, .14, 1.5, 0, 0, 0); for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) cm.add(cab, -.64 + i * .64, .14, -.34 + j * .68); for (const x of [-1, 1]) for (const z of [-.68, .68]) cm.rod(mat.black, [x, .1, z], [0, 3, 0], .014, 5); crate.add(cm.mesh()); scene.add(crate); const rope = new M().cyl(mat.black, .022, 1, 0, 0, 0, { seg: 6 }).mesh(); scene.add(rope);
-  const truck = P.truck('white', 'orange', 'HISTORY').mesh(), vans = ['teal', 'white', 'mustard'].map((c, i) => { const g = P.van(c, ['Reviews', 'Ratings', 'Jobs'][i], c === 'white' ? '#16201f' : '#fff').mesh(); scene.add(g); return g; }), yard = ['Bronze', 'Silver', 'Gold'].map((n, i) => { const g = P.van('white', n).mesh(); scene.add(g); return g; }); scene.add(truck);
-  const walk = [['blue', 'khaki', 'skinB'], ['shirt', 'navy', 'skinC'], ['maroon', 'slate', 'skinA'], ['teal', 'denim', 'skinB'], ['mustard', 'navy', 'skinC'], ['shirt', 'khaki', 'skinA']].flatMap(([top, legs, skin], i) => [0, 1].map(k => { const g = person('walk', { top, legs, skin, woman: i % 3 === 2 && k === 0 }).mesh(); scene.add(g); return { g, i: i * 2 + k }; }));
-  const L = P.cable(stage, [[-12, .04, 3.7], [-4, .04, 4.0], [8, .04, 3.9], [18, .04, 3.3], [22, .05, 1.6], [23, .1, .2]], { r: .07, pulses: 5 }); scene.add(L);
-
-  return (c, t) => {
-    L.run(t, 7); const k = seg(c, 1.45, 2.5), up = sseg(k, 0, .3), turn = sseg(k, .28, .7), down = sseg(k, .68, 1); boom.rotation.y = lerp(.28, -1.18, turn); const r = 11.0, a = boom.rotation.y, hx = -7.4 - r * Math.cos(a), hz = -1.6 + r * Math.sin(a), y = lerp(lerp(7.75, 11, up), 3.65, down); const ox = hx, oz = hz; crate.position.set(ox, y, oz); crate.visible = c < 2.6; rope.position.set(ox, y + 3, oz); rope.scale.y = Math.max(.1, 15 - y - 3); rope.visible = crate.visible;
-    const drive = sseg(c, 2.5, 3.02); truck.position.set(lerp(-9.5, 70, drive), 0, 8.6); truck.visible = drive < .999;
-    vans.forEach((v, i) => { const s = c > 4.5 ? 11 : 6.5, x = ((t * s + i * 31) % 94) - 28; v.position.set(x, 0, 6.3); v.visible = c > 2.7 || c < .7 && x > -2; });
-    walk.forEach(({ g, i }) => { const p = (t * .075 * (1 + i % 3 * .12) + i / 12) % 1, side = i % 2 ? 1 : -1, sx = 24 + side * (10.5 * (1 - sseg(p, 0, .72)) + (i % 3) * .35), sz = lerp(3.4 - (i % 3) * .7, .9, sseg(p, .66, .98)); const px = g.position.x, pz = g.position.z; g.position.set(sx, Math.abs(Math.sin(t * 6 + i)) * .03, sz); const dx = sx - px, dz = sz - pz; if (Math.abs(dx) + Math.abs(dz) > 1e-4 && Math.abs(dx) < 2) g.rotation.y = Math.atan2(dx, dz); });
-    const s = seg(c, 3.6, 4.45) * 7, st = [0, 1, 2, 3, 4].map(i => { const v = s - i; return v <= 0 ? 0 : i === 2 ? (v < .7 ? 1 : v < 1.6 ? 2 : v < 2.2 ? 1 : 3) : v < 1 + (i > 2 ? 1.2 : 0) ? (i > 2 && v < 1.2 ? 0 : 1) : 3; }); drawBoard(st); yard.forEach((g, i) => g.position.set(48.6 + i * 5.4 - 2.6 + (st[i + 1] === 3 ? sseg(s, i + 2, i + 4) * .9 : 0), 0, 2.6));
-  };
-}
+/* Employment Insights: years of history copied out of on-premise Hive, live changes streamed in, both refined into Snowflake. */
+import { architecture } from '../arch.js';
+export const { look, build } = architecture({
+  bg: '#f6f3ee', floor: '#f6f3ee', nodes: {
+    hive: { kind: 'warehouse', at: [-15, -4], name: 'Hive', sub: 'on-premise warehouse', w: 3.8 },
+    sql: { kind: 'db', at: [-15, 5], name: 'SQL Server', sub: 'change data capture' },
+    adf: { kind: 'job', at: [-8.5, -4], name: 'Data Factory', sub: 'history copy' },
+    kafka: { kind: 'topic', at: [-8.5, 5], name: 'Kafka', sub: 'reviews, ratings, employers' },
+    flink: { kind: 'job', at: [-2.5, 5], name: 'Flink', sub: 'stream processing' },
+    s3: { kind: 'bucket', at: [-2.5, 11], name: 'AWS S3', sub: 'staging, versioned' },
+    bronze: { kind: 'layer', at: [-1.5, -4], name: 'Bronze', sub: 'Delta Lake on ADLS Gen2', metal: 'bronze', w: 3.2 },
+    silver: { kind: 'layer', at: [4.5, -4], name: 'Silver', sub: 'aligned schema', metal: 'silver', w: 3.2, seed: 4 },
+    gold: { kind: 'layer', at: [10.5, -4], name: 'Gold', sub: 'ready for analysis', metal: 'gold', w: 3.2, seed: 7 },
+    air: { kind: 'dag', at: [4.5, 4.5], name: 'Airflow', sub: 'dependencies, retries, backfills' },
+    sf: { kind: 'warehouse', at: [16.5, 0], name: 'Snowflake', sub: 'reviews, ratings, employers' }
+  },
+  zones: [{ box: [4.5, -4.2, 19, 6.6], name: 'Lakehouse', mat: 'white' }],
+  links: [['hive', 'adf'], ['adf', 'bronze'], ['sql', 'kafka'], ['kafka', 'flink'], ['flink', 'bronze', { arc: 1.4 }], ['flink', 's3'], ['bronze', 'silver'], ['silver', 'gold'], ['gold', 'sf'], ['air', 'silver', { arc: 1.2 }]],
+  chapters: [
+    {},
+    { focus: ['hive', 'sql'], on: ['hive'] },
+    { focus: ['hive', 'adf', 'bronze'], flow: ['hive>adf', 'adf>bronze'] },
+    { focus: ['sql', 'kafka', 'flink', 's3'], flow: ['sql>kafka', 'kafka>flink', 'flink>bronze', 'flink>s3'] },
+    { focus: ['air', 'bronze', 'silver', 'gold'], on: ['air'], flow: ['bronze>silver', 'silver>gold', 'air>silver'] },
+    { focus: ['gold', 'sf'], ok: ['sf'], flow: ['gold>sf'] }
+  ]
+});

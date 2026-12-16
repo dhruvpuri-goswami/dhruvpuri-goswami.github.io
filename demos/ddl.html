@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDL Translator: a working demo | Dhruvpuri Goswami</title>
+<meta name="description" content="Turns Hive or SQL Server CREATE TABLE statements into Snowflake DDL, with a note for every type, key and clause that changes.">
+<meta name="author" content="Dhruvpuri Goswami">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DDL Translator: a working demo | Dhruvpuri Goswami">
+<meta property="og:description" content="Turns Hive or SQL Server CREATE TABLE statements into Snowflake DDL, with a note for every type, key and clause that changes.">
+<meta property="og:image" content="https://dhruvpuri-goswami.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mona-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="modulepreload" href="../js/vendor/three.min.js">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="demo">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav" data-tone="light">
+  <a class="nav-name" href="../index.html">Dhruvpuri Goswami</a>
+  <nav aria-label="Main" class="nav-links"><a href="../projects.html">Projects</a><a href="../index.html#career">Career</a><a href="../index.html#credentials">Credentials</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="btn btn-s" href="../Dhruvpuri-Goswami-Resume.pdf" download>Résumé</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu"><button class="menu-x" type="button" aria-label="Close menu"><span></span><span></span></button><nav aria-label="Mobile"><a href="../projects.html">Projects</a><a href="../index.html#career">Career</a><a href="../index.html#credentials">Credentials</a><a href="../index.html#contact">Contact</a></nav><a class="btn" href="../Dhruvpuri-Goswami-Resume.pdf" download>Download résumé</a></dialog>
+
+<main id="main" class="demo-main" data-tone="light">
+  <p class="field">Working demo</p><h1 class="kin">DDL Translator</h1><p class="lead">Paste Hive or SQL Server table definitions. You get Snowflake DDL and a note for every change that needs a decision. Everything runs in this page; nothing is uploaded.</p>
+  <form id="form" class="demo-form">
+  <div class="row"><span class="vh" id="samples">Samples</span><button class="btn btn-line btn-s" type="button" data-sample="hive" aria-describedby="samples">Hive sample</button><button class="btn btn-line btn-s" type="button" data-sample="sqlserver" aria-describedby="samples">SQL Server sample</button></div>
+  <div class="pair">
+    <div><label for="in">Source DDL</label><textarea id="in" rows="18" spellcheck="false"></textarea></div>
+    <div><p class="label" id="out-l">Snowflake DDL</p><pre id="out" class="json" tabindex="0" aria-labelledby="out-l"></pre></div>
+  </div>
+  <div class="row"><div><label for="dialect">Source dialect</label><select id="dialect"><option value="auto">Detect</option><option value="hive">Hive</option><option value="sqlserver">SQL Server</option></select></div><button class="btn" type="submit">Translate</button><button class="btn btn-line" type="button" id="copy">Copy Snowflake DDL</button></div>
+</form>
+<section class="demo-out" aria-live="polite" aria-label="Notes"><p class="found" id="found"></p><ul class="notes" id="notes"></ul></section>
+  <p class="demo-code"><a class="go" href="https://github.com/dhruvpuri-goswami/dhruvpuri-goswami.github.io/blob/main/js/demos/ddl.js" target="_blank" rel="noopener">Read the code on GitHub<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="go" href="../projects.html#data-engineering">More data engineering work<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+</main>
+<footer class="foot"><a href="../projects.html">All 45 projects</a><a href="mailto:dhruvpuri.j.goswami@gmail.com">dhruvpuri.j.goswami@gmail.com</a><a href="https://www.linkedin.com/in/dhruvpuri-goswami/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/dhruvpuri-goswami" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="../js/vendor/gsap.min.js" defer></script>
+<script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../js/vendor/lenis.min.js" defer></script>
+<script src="../js/site.js" defer></script>
+<script type="module" src="../js/demos/ddl.js"></script>
+</body>
+</html>
