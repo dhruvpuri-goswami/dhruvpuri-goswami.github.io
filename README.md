@@ -34,7 +34,7 @@ The site is live at https://dhruvpuri-goswami.github.io/, served by GitHub Pages
 | The home page journey | `js/worlds/home.js` (one record followed through seven stages), `JOURNEY` in `tools/build.py` (text) |
 | The data hall behind the opening and contact | `js/worlds/hall.js` |
 | The projects page scene | `js/worlds/atlas.js`: a dial with one sector per field; tiles are read from the list on the page |
-| The parts in every scene (databases, Kafka topics, jobs, tables, screens) | `js/arch.js`; each scene in `js/worlds/` lists its parts, links and chapters |
+| Shared scene helpers (cards, tags, wires, point clouds, instanced parts) | `js/fx.js`, `js/kit.js`; each scene in `js/worlds/` builds its own parts |
 | The demos | `js/demos/reconcile.js`, `js/demos/ddl.js`; page text in `DEMOS` in `tools/build.py` |
 
 `index.html`, `projects.html`, `work/*.html` and `demos/*.html` are generated, so edits made there are overwritten by the next build.
